@@ -7,6 +7,7 @@ interface Store {
   categories: string[];
   role: "admin" | "user";
   chartRange: number;
+  theme: "light" | "dark";
 
   isModalOpen: boolean;
   modalType: ModalType;
@@ -29,6 +30,8 @@ interface Store {
 
   openModal: (type: ModalType, tx?: Transaction) => void;
   closeModal: () => void;
+
+  toggleTheme: () => void;
 }
 
 export const useFinanceStore = create<Store>((set) => {
@@ -37,6 +40,7 @@ export const useFinanceStore = create<Store>((set) => {
   return {
     transactions: stored ? JSON.parse(stored) : initialTransactions,
     categories: categories,
+    theme: "light",
     role: "user",
     chartRange: 12,
     filters: {
@@ -84,6 +88,11 @@ export const useFinanceStore = create<Store>((set) => {
     setFilters: (filters) =>
       set((state) => ({
         filters: { ...state.filters, ...filters },
+      })),
+
+    toggleTheme: () =>
+      set((state) => ({
+        theme: state.theme === "light" ? "dark" : "light",
       })),
   };
 });
