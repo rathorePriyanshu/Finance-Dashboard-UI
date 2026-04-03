@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Transaction } from "../types";
+import type { Filters, ModalType, Transaction } from "../types";
 import { categories, initialTransactions } from "../data/initialData";
 
 interface Store {
@@ -8,8 +8,27 @@ interface Store {
   role: "admin" | "user";
   chartRange: number;
 
+  isModalOpen: boolean;
+  modalType: ModalType;
+  selectedTransaction: Transaction | null;
+
+  filters: Filters;
+
+  currentPage: number;
+  itemsPerPage: number;
+
   setRole: (role: Store["role"]) => void;
+  setPage: (page: number) => void;
   setChartRange: (range: number) => void;
+
+  addTransaction: (transaction: Transaction) => void;
+  editTransaction: (t: Transaction) => void;
+  deleteTransaction: (id: string) => void;
+
+  setFilters: (filters: Partial<Filters>) => void;
+
+  openModal: (type: ModalType, tx?: Transaction) => void;
+  closeModal: () => void;
 }
 
 export const useFinanceStore = create<Store>((set) => {
@@ -20,9 +39,52 @@ export const useFinanceStore = create<Store>((set) => {
     categories: categories,
     role: "user",
     chartRange: 12,
+    filters: {
+      search: "",
+      category: "all",
+      type: "all",
+      sortBy: "date",
+    },
+    isModalOpen: false,
+    modalType: null,
+    selectedTransaction: null,
+    currentPage: 1,
+    itemsPerPage: 5,
 
     setRole: (role) => set({ role }),
+    setPage: (page) => set({ currentPage: page }),
     setChartRange: (range: number) => set({ chartRange: range }),
+
+    openModal: (type, tx) =>
+      set({
+        modalType: type,
+        selectedTransaction: tx || null,
+      }),
+    closeModal: () =>
+      set({
+        modalType: null,
+        selectedTransaction: null,
+      }),
+
+    addTransaction: (t) =>
+      set((state) => ({
+        transactions: [...state.transactions, t],
+      })),
+    editTransaction: (updated) =>
+      set((state) => ({
+        transactions: state.transactions.map((t) =>
+          t.id === updated.id ? updated : t,
+        ),
+      })),
+    deleteTransaction: (id) =>
+      set((state) => ({
+        transactions: state.transactions.filter((t) => t.id !== id),
+      })),
+
+    setFilters: (filters) =>
+      set((state) => ({
+        filters: { ...state.filters, ...filters },
+      })),
   };
 });
 
