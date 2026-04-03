@@ -43,8 +43,16 @@ export const initialTransactions = [
     description: "Cab rides",
   },
   {
+    id: "t7",
+    date: "2026-02-01",
+    amount: 5000,
+    type: "income",
+    category: "Salary",
+    description: "Monthly salary",
+  },
+  {
     id: "t6",
-    date: "2026-02-20",
+    date: "2026-03-20",
     amount: 700,
     type: "expense",
     category: "Food",
@@ -52,14 +60,6 @@ export const initialTransactions = [
   },
 
   // MAR
-  {
-    id: "t7",
-    date: "2026-03-01",
-    amount: 5000,
-    type: "income",
-    category: "Salary",
-    description: "Monthly salary",
-  },
   {
     id: "t8",
     date: "2026-03-10",
@@ -183,14 +183,6 @@ export const initialTransactions = [
 
   // AUG
   {
-    id: "t22",
-    date: "2026-08-03",
-    amount: 6000,
-    type: "income",
-    category: "Salary",
-    description: "Monthly salary",
-  },
-  {
     id: "t23",
     date: "2026-08-09",
     amount: 1200,
@@ -205,6 +197,14 @@ export const initialTransactions = [
     type: "expense",
     category: "Shopping",
     description: "Clothes",
+  },
+  {
+    id: "t22",
+    date: "2026-08-03",
+    amount: 6000,
+    type: "income",
+    category: "Salary",
+    description: "Monthly salary",
   },
 
   // SEP
@@ -231,6 +231,14 @@ export const initialTransactions = [
     type: "expense",
     category: "Food",
     description: "Dining",
+  },
+  {
+    id: "t22",
+    date: "2026-09-03",
+    amount: 8000,
+    type: "income",
+    category: "Freelance",
+    description: "Remote Work",
   },
 ];
 
