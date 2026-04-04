@@ -64,10 +64,13 @@ export const getDashboardStats = (transactions: Transaction[]) => {
   const currentBalance = currentIncome - currentExpense;
   const lastBalance = lastIncome - lastExpense;
 
-  const calc = (curr: number, prev: number) =>
-    prev === 0 ? 0 : ((curr - prev) / Math.abs(prev)) * 100;
+  const calc = (curr: number, prev: number) => {
+    if (prev === 0) return 0;
+    const change = ((curr - prev) / Math.abs(prev)) * 100;
+    return Math.abs(change) > 200 ? Math.sign(change) * 200 : change;
+  };
 
-  const balanceChange = calc(currentBalance, lastBalance);
+  const balanceChange = currentBalance - lastBalance;
   const expenseChange = calc(currentExpense, lastExpense);
 
   // highest income logic

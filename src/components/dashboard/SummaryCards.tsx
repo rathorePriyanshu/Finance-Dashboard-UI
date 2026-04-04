@@ -35,7 +35,7 @@ const SummaryCards = () => {
               <IoMdTrendingDown className="text-sm mr-1" />
             )}
             {balanceTrend.sign}
-            {stats.balanceChange.toFixed(1)}%
+            {stats.balanceChange}
           </div>
         </div>
 
@@ -50,7 +50,6 @@ const SummaryCards = () => {
         </p>
       </div>
 
-      {/* Card 2 */}
       <div className="p-5 sm:p-6 md:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]">
         <div className="flex justify-between items-start mb-4">
           <span className="font-medium text-xs sm:text-sm text-slate-600 dark:text-slate-400">
