@@ -35,7 +35,7 @@ interface Store {
 }
 
 export const useFinanceStore = create<Store>((set) => {
-  const stored = localStorage.getItem("transcactions");
+  const stored = localStorage.getItem("transactions");
 
   return {
     transactions: stored ? JSON.parse(stored) : initialTransactions,
@@ -98,5 +98,5 @@ export const useFinanceStore = create<Store>((set) => {
 });
 
 useFinanceStore.subscribe((state) => {
-  localStorage.setItem("transcactions", JSON.stringify(state.transactions));
+  localStorage.setItem("transactions", JSON.stringify(state.transactions));
 });

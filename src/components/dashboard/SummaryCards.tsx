@@ -13,16 +13,19 @@ const SummaryCards = () => {
 
   return (
     <>
-      <div className="p-8 rounded-xl bg-white border border-outline-variant/10 transition-all hover:scale-[1.01]">
+      <div className="p-5 sm:p-6 md:p-8 rounded-xlbg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]">
         <div className="flex justify-between items-start mb-4">
-          <span className="font-medium text-sm">Total Balance</span>
+          <span className="font-medium text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Total Balance
+          </span>
+
           <div
-            className={`flex items-center font-bold text-sm px-2 py-1 rounded-lg ${
+            className={`flex items-center font-bold text-xs sm:text-sm px-2 py-1 rounded-lg ${
               balanceTrend.type === "positive"
-                ? "text-blue-500 bg-blue-200/50"
+                ? "text-blue-600 bg-blue-100 dark:bg-blue-500/20"
                 : balanceTrend.type === "negative"
-                  ? "text-red-500 bg-red-200/50"
-                  : "text-gray-500 bg-gray-200/50"
+                  ? "text-red-600 bg-red-100 dark:bg-red-500/20"
+                  : "text-gray-500 bg-gray-100 dark:bg-slate-700"
             }`}
           >
             {balanceTrend.type === "positive" && (
@@ -35,44 +38,55 @@ const SummaryCards = () => {
             {stats.balanceChange.toFixed(1)}%
           </div>
         </div>
-        <div className="text-4xl font-extrabold font-manrope text-on-surface mb-4 tracking-tighter">
+
+        <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-manrope text-slate-900 dark:text-white mb-4 tracking-tight">
           ${stats.balance}
         </div>
-        <p className="text-xs text-on-surface-variant px-3 py-1.5 rounded-full inline-block">
+
+        <p className="text-xs text-slate-500 dark:text-slate-400bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full inline-block">
           {balanceTrend.type === "positive"
             ? "You're saving more than last month"
             : "You're saving less than last month"}
         </p>
       </div>
-      <div className="p-8 rounded-xl bg-white border border-outline-variant/10 transition-all hover:scale-[1.01]">
+
+      {/* Card 2 */}
+      <div className="p-5 sm:p-6 md:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]">
         <div className="flex justify-between items-start mb-4">
-          <span className="font-medium text-sm">Monthly Income</span>
-          {stats.isHighestIncome ? (
-            <div className="flex items-center text-primary font-bold text-sm bg-blue-500-container/30 px-2 py-1 rounded-lg">
-              <span className="flex gap-2 items-center">
-                <FaBoltLightning className="text-blue-500 text-center" />
-                <p className="text-center font-black text-blue-500">Highest</p>
-              </span>
+          <span className="font-medium text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Monthly Income
+          </span>
+
+          {stats.isHighestIncome && (
+            <div className="flex items-center font-bold text-xs sm:text-sm px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-500/20 text-blue-600">
+              <FaBoltLightning className="mr-1" />
+              <span className="font-black">Highest</span>
             </div>
-          ) : null}
+          )}
         </div>
-        <div className="text-4xl font-extrabold font-manrope mb-4 tracking-tighter">
+
+        <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-manrope text-slate-900 dark:text-white mb-4 tracking-tight">
           ${stats.income}
         </div>
-        <p className="text-xs px-3 py-1.5 rounded-full inline-block">
+
+        <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full inline-block">
           Highest this Month
         </p>
       </div>
-      <div className="p-8 rounded-xl bg-white border border-outline-variant/10 transition-all hover:scale-[1.01]">
+
+      <div className="p-5 sm:p-6 md:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.01]">
         <div className="flex justify-between items-start mb-4">
-          <span className="font-medium text-sm">Monthly Expense</span>
+          <span className="font-medium text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Monthly Expense
+          </span>
+
           <div
-            className={`flex items-center font-bold text-sm px-2 py-1 rounded-lg ${
+            className={`flex items-center font-bold text-xs sm:text-sm px-2 py-1 rounded-lg ${
               expenseTrend.type === "positive"
-                ? "text-blue-500 bg-blue-200/50"
+                ? "text-blue-600 bg-blue-100 dark:bg-blue-500/20"
                 : expenseTrend.type === "negative"
-                  ? "text-red-500 bg-red-200/50"
-                  : "text-gray-500 bg-gray-200/50"
+                  ? "text-red-600 bg-red-100 dark:bg-red-500/20"
+                  : "text-gray-500 bg-gray-100 dark:bg-slate-700"
             }`}
           >
             {expenseTrend.type === "positive" && (
@@ -85,10 +99,12 @@ const SummaryCards = () => {
             {stats.expenseChange.toFixed(1)}%
           </div>
         </div>
-        <div className="text-4xl font-extrabold font-manrope mb-4 tracking-tighter">
+
+        <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-manrope text-slate-900 dark:text-white mb-4 tracking-tight">
           ${stats.expense}
         </div>
-        <p className="text-xs  px-3 py-1.5 rounded-full inline-block">
+
+        <p className="text-xs text-slate-500 dark:text-slate-400bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full inline-block">
           {expenseTrend.type === "positive"
             ? "You're spending more than last month"
             : "You're spending less than last month"}

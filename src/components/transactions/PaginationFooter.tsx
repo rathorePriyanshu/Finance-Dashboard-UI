@@ -22,41 +22,39 @@ const PaginationFooter = ({
   const setPage = useFinanceStore((s) => s.setPage);
 
   return (
-    <div className="px-8 py-6 flex items-center justify-between border-t">
-      <p className="text-xs font-medium">
+    <div className="px-8 py-6 flex items-center justify-between border-t border-slate-200/50 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+      <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
         Showing {startIndex} to {endIndex} of {totalItems} transactions
       </p>
+
       <div className="flex items-center gap-1">
         <button
           onClick={() => setPage(currentPage - 1)}
           disabled={currentPage === 1}
-          className="p-2 hover: rounded-lg disabled:opacity-30"
+          className="p-2 rounded-lg transition-colors hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-30"
         >
-          <span className="text-lg" data-icon="chevron_left">
-            <FaChevronLeft />
-          </span>
+          <FaChevronLeft className="text-lg text-slate-600 dark:text-slate-400" />
         </button>
         {pages.map((page) => (
           <button
             key={page}
             onClick={() => setPage(page)}
-            className={`w-8 h-8 rounded-lg text-xs font-bold ${
+            className={`w-8 h-8 rounded-lg text-xs font-bold transition-colors ${
               currentPage === page
                 ? "bg-blue-500 text-white"
-                : "hover:bg-gray-100"
+                : "text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800"
             }`}
           >
             {page}
           </button>
         ))}
+
         <button
           onClick={() => setPage(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="p-2 hover: rounded-lg"
+          className="p-2 rounded-lg transition-colors hover:bg-slate-200 dark:hover:bg-slate-800  disabled:opacity-30"
         >
-          <span className="text-lg" data-icon="chevron_right">
-            <FaChevronRight />
-          </span>
+          <FaChevronRight className="text-lg text-slate-600 dark:text-slate-400" />
         </button>
       </div>
     </div>

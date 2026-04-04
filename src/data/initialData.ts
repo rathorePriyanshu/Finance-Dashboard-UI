@@ -233,7 +233,7 @@ export const initialTransactions = [
     description: "Dining",
   },
   {
-    id: "t22",
+    id: "t28",
     date: "2026-09-03",
     amount: 8000,
     type: "income",

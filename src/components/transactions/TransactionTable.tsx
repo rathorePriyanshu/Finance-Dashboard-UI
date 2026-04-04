@@ -38,80 +38,101 @@ const TransactionTable = () => {
   const startIndex = (currentPage - 1) * itemsPerPage + 1;
   const endIndex = Math.min(currentPage * itemsPerPage, filtered.length);
 
+  console.log("RAW transactions:", transactions);
+
   useEffect(() => {
     setPage(1);
-  }, [filters, transactions, setPage]);
+  }, [filters.search, filters.category, filters.type, filters.sortBy]);
 
   return (
-    <div className="rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="rounded-lg overflow-hidden bg-white dark:bg-slate-900  border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
       <table className="w-full text-left border-collapse">
-        <thead>
-          <tr className="">
-            <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider">
+        <thead className="bg-slate-50 dark:bg-slate-800/50">
+          <tr>
+            <th className="px-4 md:px-6 py-3 text-xs text-left font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Date
             </th>
-            <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider">
+            <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Description
             </th>
-            <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider">
+            <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Category
             </th>
-            <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider ">
+            <th className="px-4 md:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Amount
             </th>
-            <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider">
+            <th className="px-4 md:px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Type
             </th>
             {role === "admin" && (
-              <th className="px-8 py-5 text-xs text-center font-bold uppercase tracking-wider ">
+              <th className="px-4 md:px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Actions
               </th>
             )}
           </tr>
         </thead>
 
-        <tbody className="divide-y ">
+        <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
           {paginated.map((transaction) => (
-            <tr className="group hover: transition-colors duration-200">
-              <td className="px-8 py-5 text-sm text-center font-medium">
+            <tr
+              key={transaction.id}
+              className="group transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            >
+              <td className="px-4 md:px-6 py-3 text-sm text-left text-slate-600 dark:text-slate-400 whitespace-nowrap">
                 {transaction.date}
               </td>
-              <td className="text-center px-8 py-5">
-                <p className="text-sm text-center font-semibold">
+
+              <td className="px-4 md:px-6 py-3">
+                <p className="text-sm font-medium text-slate-900 dark:text-white">
                   {transaction.description}
                 </p>
               </td>
-              <td className="px-8 py-5">
-                <p className="px-3 py-1 text-center rounded-full text-[10px] font-bold uppercase tracking-wider">
+              <td className="px-4 md:px-6 py-3">
+                <span
+                  className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide 
+              bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                >
                   {transaction.category}
-                </p>
+                </span>
               </td>
+
               <td
-                className={`px-8 py-5 text-center font-headline font-bold ${transaction.type === "income" ? "text-green-500" : "text-red-500"}`}
+                className={`px-4 md:px-6 py-3 text-sm text-right font-semibold tabular-nums ${
+                  transaction.type === "income"
+                    ? "text-green-600"
+                    : "text-red-600"
+                }`}
               >
                 {transaction.amount}
               </td>
+
               <td
-                className={`text-center px-8 py-5 text-xs font-bold ${transaction.type === "income" ? "text-blue-500" : "text-red-500"}`}
+                className={`px-4 md:px-6 py-3 text-xs font-semibold ${
+                  transaction.type === "income"
+                    ? "text-green-500"
+                    : "text-red-500"
+                }`}
               >
                 {transaction.type}
               </td>
+
               {role === "admin" && (
-                <td className="px-8 py-5 text-center">
-                  <div className="flex justify-center gap-2 transition-opacity">
+                <td className="px-4 md:px-6 py-3 text-right">
+                  <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition">
                     <button
                       onClick={() => openModal("edit", transaction)}
-                      className="p-1.5 hover:bg-blue-500/10 text-blue-500 rounded-lg transition-colors"
+                      className="p-1.5 rounded-md transition-colors hover:bg-blue-500/10 dark:hover:bg-blue-500/20 text-blue-500"
                     >
-                      <span className=" text-[20px]" data-icon="edit">
+                      <span className="text-[18px]">
                         <CiEdit />
                       </span>
                     </button>
+
                     <button
                       onClick={() => openModal("delete", transaction)}
-                      className="p-1.5 hover:bg-red-500/10 text-red-500 rounded-lg transition-colors"
+                      className="p-1.5 rounded-md transition-colors hover:bg-red-500/10 dark:hover:bg-red-500/20 text-red-500"
                     >
-                      <span className="text-[20px]" data-icon="delete">
+                      <span className="text-[18px]">
                         <MdOutlineDelete />
                       </span>
                     </button>
@@ -122,6 +143,7 @@ const TransactionTable = () => {
           ))}
         </tbody>
       </table>
+
       <PaginationFooter
         currentPage={currentPage}
         totalPages={totalPages}

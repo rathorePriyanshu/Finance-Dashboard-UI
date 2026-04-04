@@ -6,6 +6,7 @@ import AddEditTransactionModal from "../components/transactions/AddEditTransacti
 import DeleteTransactionModal from "../components/transactions/DeleteTransactionModal";
 import { FaSearch } from "react-icons/fa";
 import type { Filters } from "../types";
+import { useEffect } from "react";
 
 const Transaction = () => {
   const filters = useFinanceStore((s) => s.filters);
@@ -23,19 +24,33 @@ const Transaction = () => {
     }
   };
 
+  useEffect(() => {
+    return () => {
+      setFilters({
+        search: "",
+        category: "all",
+        type: "all",
+        sortBy: "date",
+      });
+    };
+  }, []);
+
   return (
     <>
-      <section className="mb-10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-4 flex-1">
-            <h2 className="text-3xl font-extrabold tracking-tight">
+      <section className="mb-8 md:mb-10 space-y-5 md:space-y-6">
+        <div className="flex flex-col gap-6">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               Transactions
             </h2>
-            <div className="w-full flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
+          </div>
+
+          <div className="flex flex-col gap-4 md:gap-5">
+            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2 md:gap-3">
                 <select
                   onChange={(e) => setFilters({ category: e.target.value })}
-                  className=" border-none rounded-lg py-2.5 px-4 text-sm shadow-sm ring-1 ring-black/[0.03] focus:ring-blue-500 appearance-none cursor-pointer pr-10"
+                  className="h-10 rounded-md px-3 text-sm bg-white dark:bg-slate-900  text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition"
                 >
                   <option value="all">All Categories</option>
                   <option value="food">Food</option>
@@ -45,84 +60,88 @@ const Transaction = () => {
                   <option value="shopping">Shopping</option>
                   <option value="subscription">Subscriptions</option>
                 </select>
+
                 <select
                   onChange={(e) =>
                     setFilters({ type: e.target.value as Filters["type"] })
                   }
-                  className=" border-none rounded-lg py-2.5 px-4 text-sm shadow-sm ring-1 ring-black/[0.03] focus:ring-blue-500 appearance-none cursor-pointer pr-10"
+                  className="h-10 rounded-md px-3 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition"
                 >
                   <option value="all">Type: All</option>
                   <option value="income">Type: Income</option>
                   <option value="expense">Type: Expense</option>
                 </select>
+
                 <select
                   onChange={(e) =>
                     setFilters({ sortBy: e.target.value as Filters["sortBy"] })
                   }
-                  className=" border-none rounded-lg py-2.5 px-4 text-sm shadow-sm ring-1 ring-black/[0.03] focus:ring-blue-500 appearance-none cursor-pointer pr-10"
+                  className="h-10 rounded-md px-3 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition"
                 >
                   <option value="date">Sort: Latest</option>
                   <option value="amount_high">Sort: Amount High</option>
                   <option value="amount_low">Sort: Amount Low</option>
                 </select>
               </div>
-              <div className="relative w-full max-w-md">
-                <span
-                  className="absolute left-3 top-1/2 -translate-y-1/2 "
-                  data-icon="search"
-                >
-                  <FaSearch />
-                </span>
+
+              <div className="relative w-full xl:w-80">
+                <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+
                 <input
                   value={filters.search}
                   onChange={(e) => setFilters({ search: e.target.value })}
-                  className="w-full border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500/20 "
-                  placeholder="Search global ledger..."
                   type="text"
+                  placeholder="Search global ledger..."
+                  className="w-full h-10 rounded-full pl-10 pr-3 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none"
                 />
               </div>
+
               {role === "admin" && (
                 <button
                   onClick={() => openModal("add")}
-                  className="flex items-center gap-2 bg-blue-500 px-6 py-3 rounded-lg font-bold shadow-sm transition-all hover:brightness-110 active:scale-95"
+                  className="flex items-center justify-center gap-2 bg-blue-600 text-white h-10 px-4 md:px-5 rounded-md text-sm font-medium shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98]"
                 >
-                  <span className="text-lg" data-icon="add">
-                    <IoMdAdd />
-                  </span>
+                  <IoMdAdd className="text-lg" />
                   Add Transaction
                 </button>
               )}
-              {(modalType === "add" || modalType === "edit") && (
-                <AddEditTransactionModal />
-              )}
-
-              {modalType === "delete" && <DeleteTransactionModal />}
             </div>
           </div>
         </div>
       </section>
+
       <TransactionTable />
-      <div onClick={handleRole} className="bottom-5 left-72 z-50 fixed">
+
+      <div
+        onClick={handleRole}
+        className="fixed bottom-4 left-4 sm:left-6 md:left-72 z-50"
+      >
         <div
-          className={`backdrop-blur-md rounded-full pl-2 pr-6 py-2 flex items-center gap-3 shadow-xl border hover:cursor-pointer border-white/20 ${role === "admin" ? "bg-blue-500/50 text-white" : "bg-white"}`}
+          className={`backdrop-blur-md rounded-full pl-2 pr-5 py-2 flex items-center gap-3 shadow-lg border hover:cursor-pointer transition-colors ${
+            role === "admin"
+              ? "bg-blue-500/60 text-white border-blue-400/30"
+              : "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+          }`}
         >
           <div className="bg-blue-500/10 p-2 rounded-full">
-            <span className=" text-blue-500 text-lg" data-icon="verified_user">
-              <MdVerifiedUser />
-            </span>
+            <MdVerifiedUser className="text-blue-500 text-lg" />
           </div>
+
           <div className="flex flex-col">
-            <span className="text-[10px]  font-extrabold uppercase tracking-widest text-blue-500">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-blue-500">
               Change Role
             </span>
-            <div className="flex items-center gap-2 cursor-pointer group">
-              <span className="text-sm font-bold ">
-                {role === "admin" ? "Administrator" : "User"}
-              </span>
-            </div>
+            <span className="text-sm font-bold">
+              {role === "admin" ? "Administrator" : "User"}
+            </span>
           </div>
         </div>
       </div>
+
+      {(modalType === "add" || modalType === "edit") && (
+        <AddEditTransactionModal />
+      )}
+      {modalType === "delete" && <DeleteTransactionModal />}
     </>
   );
 };

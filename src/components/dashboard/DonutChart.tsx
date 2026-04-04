@@ -21,9 +21,11 @@ const DonutChart = () => {
   );
 
   return (
-    <div className="rounded-xl p-4 border border-outline-variant/10">
-      <div className="bg-white p-4 rounded-xl shadow-sm h-[300px]">
-        <h2 className="text-lg font-semibold mb-4">Spending Breakdown</h2>
+    <div className="rounded-xl p-4 border border-slate-200/50 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+      <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl shadow-sm h-[300px] transition-colors">
+        <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
+          Spending Breakdown
+        </h2>
 
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -40,11 +42,19 @@ const DonutChart = () => {
               ))}
             </Pie>
 
-            <Tooltip />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#0f172a",
+                border: "none",
+                borderRadius: "8px",
+                color: "#fff",
+              }}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>
-      <div className="space-y-4">
+
+      <div className="space-y-4 mt-4">
         {donutData.map((entry, index) => (
           <div className="flex justify-between items-center" key={index}>
             <div className="flex items-center gap-2">
@@ -52,9 +62,13 @@ const DonutChart = () => {
                 className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: COLORS[index] }}
               ></span>
-              <div className="text-sm font-medium">{entry.name}</div>
+
+              <div className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                {entry.name}
+              </div>
             </div>
-            <span className="text-sm font-bold">
+
+            <span className="text-sm font-bold text-slate-900 dark:text-white">
               {entry.percentage.toFixed(1)}%
             </span>
           </div>

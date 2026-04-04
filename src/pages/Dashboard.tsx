@@ -7,29 +7,32 @@ const Dashboard = () => {
   );
   const DonutChart = lazy(() => import("../components/dashboard/DonutChart"));
   return (
-    <div>
-      <section className="mb-10">
-        <h1 className="text-3xl font-extrabold font-manrope tracking-tight mb-2">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors">
+      <section className="mb-8 md:mb-10 px-1">
+        <h1 className="text-2xl md:text-3xl font-extrabold font-manrope tracking-tight mb-2 text-slate-900 dark:text-white">
           Good Morning, John
         </h1>
-        <p className=" font-body">
+        <p className="text-sm md:text-base text-slate-600 dark:text-slate-400">
           Here is what's happening with your portfolio today
         </p>
       </section>
-      <section className="grid grid-col-1 md:grid-cols-3 mb-10 gap-6">
+
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-10">
         <SummaryCards />
       </section>
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
         <Suspense
           fallback={
-            <div className="h-[300px] bg-gray-200 animate-pulse rounded-xl" />
+            <div className="h-[260px] md:h-[300px] bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl" />
           }
         >
           <BalanceChart />
         </Suspense>
+
         <Suspense
           fallback={
-            <div className="h-[300px] bg-gray-200 animate-pulse rounded-xl" />
+            <div className="h-[260px] md:h-[300px] bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl" />
           }
         >
           <DonutChart />
