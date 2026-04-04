@@ -45,73 +45,80 @@ const TransactionTable = () => {
 
   return (
     <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-      <div className="grid sm:grid-cols-2 gap-3 p-3 lg:hidden">
+      <div className="lg:hidden">
         {paginated.length === 0 ? (
-          <div className="col-span-full text-center py-10">
+          <div className="px-3 py-10 text-center">
             <EmptyState message="No transactions found." />
           </div>
         ) : (
-          paginated.map((transaction) => (
-            <div
-              key={transaction.id}
-              className="p-3 sm:p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {transaction.description}
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    {transaction.date}
+          <div className="grid sm:grid-cols-2 gap-2 px-2 py-2 sm:gap-3 sm:p-3">
+            {paginated.map((transaction) => (
+              <div
+                key={transaction.id}
+                className="p-2 sm:p-3 md:p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+              >
+                {/* Top Row */}
+                <div className="flex justify-between items-start gap-2">
+                  {/* Left */}
+                  <div className="min-w-0">
+                    <p className="truncate text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
+                      {transaction.description}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {transaction.date}
+                    </p>
+                  </div>
+
+                  {/* Right */}
+                  <p
+                    className={`text-xs sm:text-sm font-bold whitespace-nowrap ${
+                      transaction.type === "income"
+                        ? "text-green-600"
+                        : "text-red-600"
+                    }`}
+                  >
+                    ₹{transaction.amount}
                   </p>
                 </div>
 
-                <p
-                  className={`text-sm font-bold ${
-                    transaction.type === "income"
-                      ? "text-green-600"
-                      : "text-red-600"
-                  }`}
-                >
-                  ₹{transaction.amount}
-                </p>
-              </div>
+                {/* Bottom Row */}
+                <div className="flex justify-between mt-2 text-[10px] sm:text-[11px]">
+                  <span className="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    {transaction.category}
+                  </span>
 
-              <div className="flex justify-between mt-2 text-[11px]">
-                <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                  {transaction.category}
-                </span>
-
-                <span
-                  className={`font-medium ${
-                    transaction.type === "income"
-                      ? "text-green-500"
-                      : "text-red-500"
-                  }`}
-                >
-                  {transaction.type}
-                </span>
-              </div>
-
-              {role === "admin" && (
-                <div className="flex justify-end gap-2 mt-3">
-                  <button
-                    onClick={() => openModal("edit", transaction)}
-                    className="p-1.5 rounded-md hover:bg-blue-500/10 text-blue-500"
+                  <span
+                    className={`font-medium ${
+                      transaction.type === "income"
+                        ? "text-green-500"
+                        : "text-red-500"
+                    }`}
                   >
-                    <CiEdit />
-                  </button>
-
-                  <button
-                    onClick={() => openModal("delete", transaction)}
-                    className="p-1.5 rounded-md hover:bg-red-500/10 text-red-500"
-                  >
-                    <MdOutlineDelete />
-                  </button>
+                    {transaction.type}
+                  </span>
                 </div>
-              )}
-            </div>
-          ))
+
+                {/* Actions */}
+                {role === "admin" && (
+                  <div className="flex justify-end gap-1 sm:gap-2 mt-2 sm:mt-3">
+                    <button
+                      onClick={() => openModal("edit", transaction)}
+                      className="p-1 sm:p-1.5 rounded-md hover:bg-blue-500/10 text-blue-500"
+                    >
+                      <CiEdit />
+                    </button>
+
+                    <button
+                      onClick={() => openModal("delete", transaction)}
+                      className="p-1 sm:p-1.5 rounded-md hover:bg-red-500/10 text-red-500"
+                    >
+                      <MdOutlineDelete />
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         )}
       </div>
 
@@ -208,16 +215,14 @@ const TransactionTable = () => {
       </div>
 
       {filtered.length > 0 && (
-        <div className="px-4 sm:px-6 py-3 border-t border-slate-200 dark:border-slate-800">
-          <PaginationFooter
-            currentPage={currentPage}
-            totalPages={totalPages}
-            pages={pages}
-            startIndex={startIndex}
-            endIndex={endIndex}
-            totalItems={filtered.length}
-          />
-        </div>
+        <PaginationFooter
+          currentPage={currentPage}
+          totalPages={totalPages}
+          pages={pages}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          totalItems={filtered.length}
+        />
       )}
     </div>
   );
