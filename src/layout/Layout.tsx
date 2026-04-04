@@ -25,7 +25,7 @@ const Layout = () => {
       <div className="flex flex-col flex-1">
         <NavBar onMenuClick={() => setIsSidebarOpen(true)} />
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-10 max-w-7xl mx-auto w-full text-slate-900 dark:text-slate-100 transition-colors">
+        <main className="flex-1 p-4 sm:p-6 md:p-10 w-full text-slate-900 dark:text-slate-100 transition-colors">
           <Outlet />
         </main>
       </div>

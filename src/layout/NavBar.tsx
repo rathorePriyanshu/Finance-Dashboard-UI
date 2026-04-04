@@ -21,13 +21,13 @@ const NavBar = ({ onMenuClick }: { onMenuClick: () => void }) => {
         <div className="flex gap-2 sm:gap-4">
           <button
             onClick={() => setRole("user")}
-            className={`text-sm sm:text-base px-2 sm:px-3 py-1 dark:text-blue-400 font-medium transition-colors ${role === "user" ? "text-blue-600" : "text-slate-600"}`}
+            className={`text-sm sm:text-base px-2 sm:px-3 py-1 font-medium transition-colors ${role === "user" ? "text-blue-600  dark:text-blue-400" : "text-slate-600 dark:text-slate-400"}`}
           >
             User
           </button>
           <button
             onClick={() => setRole("admin")}
-            className={`text-sm sm:text-base px-2 sm:px-3 py-1 dark:text-blue-400 font-medium transition-colors ${role === "admin" ? "text-blue-600 " : "text-slate-600"}`}
+            className={`text-sm sm:text-base px-2 sm:px-3 py-1 font-medium transition-colors ${role === "admin" ? "text-blue-600  dark:text-blue-400" : "text-slate-600 dark:text-slate-400"}`}
           >
             Admin
           </button>

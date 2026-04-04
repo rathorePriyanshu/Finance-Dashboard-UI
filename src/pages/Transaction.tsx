@@ -92,7 +92,7 @@ const Transaction = () => {
                   onChange={(e) => setFilters({ search: e.target.value })}
                   type="text"
                   placeholder="Search global ledger..."
-                  className="w-full h-10 rounded-full pl-10 pr-3 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none"
+                  className="w-full h-10 rounded-full pl-10 pr-3 text-sm bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none"
                 />
               </div>
 
@@ -117,21 +117,21 @@ const Transaction = () => {
         className="fixed bottom-4 left-4 sm:left-6 md:left-72 z-50"
       >
         <div
-          className={`backdrop-blur-md rounded-full pl-2 pr-5 py-2 flex items-center gap-3 shadow-lg border hover:cursor-pointer transition-colors ${
+          className={`backdrop-blur-md rounded-full pl-2 pr-5 py-2 flex items-center gap-2 shadow-lg border hover:cursor-pointer transition-colors ${
             role === "admin"
               ? "bg-blue-500/60 text-white border-blue-400/30"
               : "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700"
           }`}
         >
           <div className="bg-blue-500/10 p-2 rounded-full">
-            <MdVerifiedUser className="text-blue-500 text-lg" />
+            <MdVerifiedUser className="text-blue-500 dark:text-white text-lg" />
           </div>
 
-          <div className="flex flex-col">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-blue-500">
+          <div className="flex flex-col items-center">
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-blue-500 dark:text-white">
               Change Role
             </span>
-            <span className="text-sm font-bold">
+            <span className="text-sm font-bold dark:text-gray-800 text-center">
               {role === "admin" ? "Administrator" : "User"}
             </span>
           </div>
