@@ -44,7 +44,7 @@ const DonutChart = () => {
               outerRadius={90}
               paddingAngle={3}
             >
-              {donutData.map((entry, index) => (
+              {donutData.map((_, index) => (
                 <Cell key={index} fill={COLORS[index]} />
               ))}
             </Pie>
