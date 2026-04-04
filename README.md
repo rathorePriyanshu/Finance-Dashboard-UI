@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# Finance Dashboard UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend dashboard for tracking and understanding financial activity, built with React, TypeScript, Tailwind CSS, and Zustand.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Demo
 
-## React Compiler
+https://finance-dashboard-ui-alpha-ebon.vercel.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Repository
 
-## Expanding the ESLint configuration
+https://github.com/rathorePriyanshu/Finance-Dashboard-UI
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Overview
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This project provides a simple interface to:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* View financial summaries (balance, income, expenses)
+* Explore and manage transactions
+* Understand spending patterns through basic insights
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The focus was on structuring data flow and keeping the UI predictable as state changes.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
+
+### Dashboard
+
+* Summary cards (balance, income, expenses)
+* Time-based chart (1Y / 6M / 3M)
+* Category breakdown (donut chart)
+
+### Transactions
+
+* List view with date, amount, category, type
+* Search (debounced), filtering, sorting
+* Pagination
+* Add / edit / delete (admin only)
+
+### Role Simulation
+
+* Viewer: read-only
+* Admin: can modify transactions
+* Role switch via dropdown (persisted locally)
+
+### Insights
+
+* Highest spending category
+* Month-over-month comparison
+* Basic savings opportunity from recurring expenses
+
+---
+
+## Tech Stack
+
+* React + TypeScript
+* Tailwind CSS
+* Zustand
+* React Router
+* Recharts
+
+---
+
+## Approach
+
+* Zustand is used for shared state (transactions, filters, role)
+* Derived data (charts, insights, summaries) is computed via utility functions
+* Components focus only on rendering
+* `useMemo` is used to avoid unnecessary recalculations
+
+---
+
+## Notes
+
+* No backend is used; data is managed locally
+* Role-based behavior is simulated as per assignment requirements
+* Empty states and edge cases are handled to keep the UI stable
+
+---
+
+## Setup
+
+```bash
+git clone https://github.com/rathorePriyanshu/Finance-Dashboard-UI
+cd Finance-Dashboard-UI
+npm install
+npm run dev
 ```
