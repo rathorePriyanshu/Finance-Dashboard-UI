@@ -2,6 +2,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { useFinanceStore } from "../../store/useStore";
 import { useMemo } from "react";
 import { getCategoryBreakdown } from "../../utils/chartUtils";
+import EmptyState from "../ErrorHandling/EmptyState";
 
 const COLORS = [
   "#4F46E5",
@@ -19,6 +20,12 @@ const DonutChart = () => {
     () => getCategoryBreakdown(transactions),
     [transactions],
   );
+
+  if (!transactions.length || !donutData.length) {
+    return (
+      <EmptyState message="No transactions to display. Add some transactions to see your spending breakdown!" />
+    );
+  }
 
   return (
     <div className="rounded-xl p-4 border border-slate-200/50 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">

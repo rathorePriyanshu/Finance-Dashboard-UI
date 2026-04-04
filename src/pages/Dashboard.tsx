@@ -1,7 +1,17 @@
 import { lazy, Suspense } from "react";
 import SummaryCards from "../components/dashboard/SummaryCards";
+import { useFinanceStore } from "../store/useStore";
+import EmptyState from "../components/ErrorHandling/EmptyState";
 
 const Dashboard = () => {
+  const transactions = useFinanceStore((s) => s.transactions);
+
+  if (!transactions.length) {
+    return (
+      <EmptyState message="No transactions found. Please add some transactions to see your financial overview." />
+    );
+  }
+
   const BalanceChart = lazy(
     () => import("../components/dashboard/BalanceChart"),
   );

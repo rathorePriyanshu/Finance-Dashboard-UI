@@ -21,6 +21,8 @@ const PaginationFooter = ({
 }: PaginationProps) => {
   const setPage = useFinanceStore((s) => s.setPage);
 
+  if (totalItems === 0) return null;
+
   return (
     <div className="px-8 py-6 flex items-center justify-between border-t border-slate-200/50 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
       <p className="text-xs font-medium text-slate-600 dark:text-slate-400">

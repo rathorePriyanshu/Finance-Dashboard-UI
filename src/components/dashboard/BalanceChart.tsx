@@ -9,6 +9,7 @@ import {
 import { useFinanceStore } from "../../store/useStore";
 import { useMemo } from "react";
 import { getChartData } from "../../utils/chartUtils";
+import EmptyState from "../ErrorHandling/EmptyState";
 
 const BalanceChart = () => {
   const transactions = useFinanceStore((s) => s.transactions);
@@ -19,6 +20,12 @@ const BalanceChart = () => {
     () => getChartData(transactions, chartRange),
     [transactions, chartRange],
   );
+
+  if (!transactions.length || !chartData.length) {
+    return (
+      <EmptyState message="No transactions to display. Add some transactions to see your financial pulse!" />
+    );
+  }
 
   return (
     <div className="lg:col-span-2 rounded-xl p-6 md:p-8 border border-slate-200/50 dark:border-slate-800 bg-white dark:bg-slate-900 relative overflow-hidden transition-colors">
